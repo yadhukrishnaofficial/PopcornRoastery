@@ -1,1 +1,29 @@
-@import "tailwindcss";
+﻿@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-brand-navy antialiased;
+  }
+
+  ::selection {
+    background: #f4c53f;
+    color: #0f1f42;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .marquee-track {
+    width: max-content;
+  }
+}
