@@ -21,7 +21,7 @@ function FloatingPopcorn({ className = "", delay = 0 }) {
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-28">
+    <section className="relative overflow-hidden pt-10 sm:pt-16">
       <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.18)_0%,rgba(255,255,255,0.03)_35%,rgba(255,191,0,0.1)_100%)]" />
       <img
         src={heroBg}
@@ -38,7 +38,7 @@ export default function HeroSection() {
           />
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-6">
-            <div className="relative z-10 max-w-xl pt-24 sm:pt-28 lg:pt-24">
+            <div className="relative z-10 max-w-xl pt-12 sm:pt-16 lg:pt-24">
               <motion.h1
                 initial={{ opacity: 0, y: 34 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,6 @@ export default function HeroSection() {
                 <br />
                 happiness
               </motion.h1>
-
               <motion.p
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -61,7 +60,6 @@ export default function HeroSection() {
                 From our classic caramel crunch to colorful cotton candy and fluffy pancakes, we
                 bring childhood joy back in every bite.
               </motion.p>
-
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}

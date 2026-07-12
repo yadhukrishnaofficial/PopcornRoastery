@@ -7,7 +7,7 @@ import logo from "../assets/logo.png";
 const links = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
-  { to: "/about", label: "Our Story" },
+  { to: "/our-story", label: "Our Story" },
   { to: "/about", label: "About us" },
 ];
 

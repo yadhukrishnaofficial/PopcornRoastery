@@ -1,68 +1,86 @@
 ﻿import { motion } from "framer-motion";
+import { FiFeather, FiCheckCircle } from "react-icons/fi";
+import { LuFlaskConical, LuSparkles } from "react-icons/lu";
 
 const features = [
   {
-    num: "01",
     title: "Premium ingredients",
-    text: "Selected organic corn kernels popped with refined coconut oil and custom seasonings.",
+    text: "Hand-picked, slow-cooked, never compromised.",
+    icon: FiFeather,
   },
   {
-    num: "02",
-    title: "Artisanal batches",
-    text: "Small batch popping ensures every kernel is perfectly popped and evenly coated.",
+    title: "Flavor innovation",
+    text: "Unique infusion techniques perfected over years.",
+    icon: LuFlaskConical, // Matches the beaker icon in the image
   },
   {
-    num: "03",
-    title: "Unique flavors",
-    text: "From sweet caramel to savory cheese and luxurious black truffle parmesan.",
+    title: "Quality & consistency",
+    text: "Every kernel, every cup — held to the same bar.",
+    icon: FiCheckCircle,
   },
   {
-    num: "04",
-    title: "Perfect crunch",
-    text: "Advanced heat sealing preserves the airy, crisp texture from roastery to table.",
+    title: "Creative combinations",
+    text: "Pairings that surprise and stay with you.",
+    icon: LuSparkles,
   },
 ];
 
 export default function FeaturesSection() {
   return (
-    <section className="bg-white px-6 py-24 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] items-start">
-        {/* Left Side Content */}
-        <div className="max-w-xl">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0D2343]/60">
+    <section className="bg-[#FCF9F3] py-24 lg:py-32">
+      <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-16 px-8 lg:flex-row lg:gap-20">
+        {/* Left Side (Sticky Header) */}
+        <div className="max-w-[460px] lg:sticky lg:top-24 h-fit">
+          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.15em] text-[#1E2E3D]">
             Why Popcorn Roastery
           </p>
-          <h2 className="mt-2 text-4xl sm:text-5xl font-black tracking-tight text-[#0D2343]">
-            Crafted to let moments break.
+
+          <h2 className="mt-5 font-sans text-[44px] font-extrabold leading-[1.1] tracking-tight text-[#0F1419] sm:text-[54px]">
+            Crafted to be <br /> remembered.
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#0D2343]/70 font-semibold leading-relaxed">
-            We combine artisanal popping techniques with premium ingredients to create an unforgettable snacking experience.
+
+          <p className="mt-8 font-sans text-base font-normal leading-[1.6] text-[#4A5568]">
+            Every batch is a small ritual — premium ingredients, <br className="hidden sm:inline" />
+            careful technique, and a whole lot of joy folded in.
           </p>
         </div>
 
-        {/* Right Side 2x2 Grid */}
-        <div className="grid gap-6 sm:grid-cols-2">
-          {features.map((feature, index) => (
-            <motion.article
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
-              whileHover={{ y: -6 }}
-              className="rounded-[20px] border border-[#0D2343]/5 bg-[#FCFAF5] p-6 shadow-[0_10px_30px_rgba(13,35,67,0.01)] transition-all duration-300 hover:shadow-[0_15px_45px_rgba(13,35,67,0.04)]"
-            >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#0D2343]/10 text-sm font-black text-[#0D2343]">
-                {feature.num}
-              </div>
-              <h3 className="mt-5 text-lg font-black text-[#0D2343] uppercase tracking-wide">
-                {feature.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#0D2343]/70 font-semibold">
-                {feature.text}
-              </p>
-            </motion.article>
-          ))}
+        {/* Right Side (Grid Cards) */}
+        <div className="grid flex-1 gap-6 sm:grid-cols-2">
+          {features.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.1,
+                  ease: [0.21, 0.47, 0.32, 0.98],
+                }}
+                whileHover={{ y: -5 }}
+                className="rounded-[28px] border border-[#F0E5D1] bg-[#FEFAF4] p-10 transition-shadow duration-300 hover:shadow-md"
+              >
+                {/* Icon Container */}
+                <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#DBA84E]">
+                  <Icon className="text-white" size={22} strokeWidth={2} />
+                </div>
+
+                {/* Card Title */}
+                <h3 className="mt-10 font-sans text-[22px] font-extrabold tracking-tight text-[#0A0F14]">
+                  {item.title}
+                </h3>
+
+                {/* Card Description */}
+                <p className="mt-3 max-w-[240px] font-sans text-[14px] font-medium leading-[1.5] text-[#718096]">
+                  {item.text}
+                </p>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

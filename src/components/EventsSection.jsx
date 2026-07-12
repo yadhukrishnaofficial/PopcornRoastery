@@ -1,108 +1,179 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 
 const events = [
   {
-    tags: ["Popular", "Birthday"],
+    topTags: [
+      { text: "Signature setups", variant: "gold" },
+      { text: "Private celebrations", variant: "mint" },
+    ],
     title: "Birthday Parties",
-    text: "Fun, colorful boxes and crowd-pleasing flavours that instantly lift the mood.",
+    text: "Beautifully styled dessert corners, branded popcorn moments, and joyful details that make birthdays feel polished, playful, and photo-ready.",
+    bottomTags: ["Luxury styling", "Custom color stories"],
     image: "/birthday-event.png",
   },
   {
-    tags: ["Elegant", "Wedding"],
-    title: "Wedding Events",
-    text: "Custom-branded wedding tins and matching color schemes for your special day.",
-    image: "/wedding-event.png",
+    topTags: [
+      { text: "Youth-focused", variant: "gold" },
+      { text: "High energy", variant: "mint" },
+    ],
+    title: "College & School Events",
+    text: "Branded snack stations and vibrant serving moments that fit school celebrations, campus activations, and community events with the same premium identity.",
+    bottomTags: ["Crowd-friendly service", "Bright brand presence"],
+    image: "/school-event.png",
   },
   {
-    tags: ["Professional", "Corporate"],
+    topTags: [
+      { text: "Warm gatherings", variant: "gold" },
+      { text: "Family moments", variant: "mint" },
+    ],
+    title: "Private Celebrations",
+    text: "For intimate gatherings and home events, we create tasteful popcorn experiences with charming details, premium displays, and a welcoming atmosphere.",
+    bottomTags: ["Home-friendly concepts", "Tailored snack tables"],
+    image: "/private-event.png",
+  },
+  {
+    topTags: [
+      { text: "Brand activations", variant: "gold" },
+      { text: "Corporate hospitality", variant: "mint" },
+    ],
     title: "Corporate Events",
-    text: "Brand-friendly packaging and custom assortments for launches and client gifting.",
+    text: "A sophisticated snack experience for launches, office gatherings, and hospitality moments—crafted to feel premium, polished, and memorable.",
+    bottomTags: ["Professional presentation", "Branded catering moments"],
     image: "/corporate-event.png",
   },
-  {
-    tags: ["Custom", "Special"],
-    title: "Custom Gifting",
-    text: "From school festivals to intimate private gatherings, we craft the perfect packages.",
-    image: "/gifting-event.png",
-  },
+];
+
+const bottomFooterTags = [
+  "Custom setups",
+  "Branded snack moments",
+  "Private and corporate occasions",
+  "Elegant visual styling",
 ];
 
 export default function EventsSection() {
   return (
-    <section className="bg-[#EEF3F0] px-6 py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center mb-16">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0D2343]/60">
-            For Parties & Launches
+    <section className="relative overflow-hidden bg-[#EBF0ED] px-6 py-24 font-['Inter'] lg:px-8 lg:py-32">
+      {/* Decorative background blur shapes matching the original layout style */}
+      <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full border border-slate-300/20 bg-transparent pointer-events-none" />
+      <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full border border-slate-300/20 bg-transparent pointer-events-none" />
+
+      <div className="mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="text-center mb-20">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500 leading-5">
+            Events & Celebrations
           </p>
-          <h2 className="mt-2 text-4xl sm:text-5xl font-black tracking-tight text-[#0D2343]">
-            Elegant popcorn for memorable moments.
+          <h2 className="mt-3 font-['Montserrat'] text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-800 leading-[1.15]">
+            Elegant popcorn for <br className="hidden sm:inline" /> memorable moments
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#0D2343]/70 font-semibold max-w-2xl mx-auto">
-            We tailor each event experience around presentation, scale, and flavor balance so the offering feels effortless and premium.
+          <p className="mt-6 text-base font-normal text-slate-600 max-w-2xl mx-auto leading-7">
+            A more refined showcase for the Popcorn Roastery event world balancing premium
+            presentation, soft brand color moments, and elevated styling for celebrations of every
+            scale.
           </p>
         </div>
 
-        <div className="mt-12 space-y-8">
+        {/* Asymmetrical Grid Section */}
+        <div className="space-y-6">
           {events.map((event, index) => {
             const isEven = index % 2 === 0;
+
             return (
-              <motion.article
+              <div
                 key={event.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="overflow-hidden rounded-[24px] sm:rounded-[36px] border border-[#0D2343]/5 bg-white shadow-[0_10px_40px_rgba(13,35,67,0.02)] transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(13,35,67,0.06)]"
+                className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch"
               >
-                <div className={`flex flex-col ${isEven ? "lg:flex-row-reverse" : "lg:flex-row"} items-stretch`}>
-                  {/* Image Column */}
-                  <div className="w-full lg:w-5/12 min-h-[240px] sm:min-h-[300px] relative overflow-hidden bg-[#FDFBF7]">
-                    <img
-                      src={event.image}
-                      alt={event.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Content Column */}
-                  <div className="w-full lg:w-7/12 flex items-center p-8 sm:p-12">
-                    <div className="w-full">
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-2">
-                        {event.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex rounded-full bg-[#0D2343]/5 border border-[#0D2343]/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0D2343]/80"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <h3 className="mt-4 text-2xl sm:text-3xl font-black text-[#0D2343] uppercase tracking-wide">
-                        {event.title}
-                      </h3>
-                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#0D2343]/70 font-semibold">
-                        {event.text}
-                      </p>
+                {/* Content Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className={`bg-white rounded-[32px] p-8 sm:p-12 lg:col-span-8 flex flex-col justify-between shadow-[0_4px_30px_rgba(0,0,0,0.01)] ${
+                    !isEven ? "lg:order-last" : ""
+                  }`}
+                >
+                  <div>
+                    {/* Top Tags */}
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {event.topTags.map((tag) => (
+                        <span
+                          key={tag.text}
+                          className={`rounded-full px-4 py-1.5 text-xs font-medium leading-5 ${
+                            tag.variant === "gold"
+                              ? "bg-[#EBB840] text-slate-900"
+                              : "bg-[#E3F4ED] text-[#2D5A46]"
+                          }`}
+                        >
+                          {tag.text}
+                        </span>
+                      ))}
                     </div>
+
+                    {/* Title & Body */}
+                    <h3 className="text-[32px] font-bold text-slate-800 tracking-tight leading-9">
+                      {event.title}
+                    </h3>
+                    <p className="mt-4 text-base font-normal text-gray-500 leading-7 max-w-xl">
+                      {event.text}
+                    </p>
                   </div>
-                </div>
-              </motion.article>
+
+                  {/* Bottom Tags */}
+                  <div className="flex flex-wrap gap-2 mt-8">
+                    {event.bottomTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-[#F8F9FA] border border-gray-100 px-4 py-1.5 text-xs font-medium text-slate-700 leading-5"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* Image Card */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="lg:col-span-4 min-h-[300px] lg:min-h-full rounded-[32px] overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.01)] relative"
+                >
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </motion.div>
+              </div>
             );
           })}
         </div>
 
-        {/* View All Events Button */}
-        <div className="mt-16 text-center">
-          <Link
-            to="/events"
-            className="inline-flex items-center justify-center bg-[#0D2343] hover:bg-[#0D2343]/90 text-white px-8 py-4 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md shadow-[#0d2343]/10"
+        {/* Footer Info & CTA */}
+        <div className="mt-20 flex flex-col items-center">
+          {/* Bottom Row Independent Tags */}
+          <div className="flex flex-wrap justify-center gap-2 mb-10 max-w-3xl">
+            {bottomFooterTags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-white px-5 py-2.5 text-xs font-medium text-slate-700 shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-gray-100"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Contact Button */}
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center justify-center gap-2 bg-[#312219] hover:bg-[#251912] text-white px-8 py-4 rounded-full text-base font-semibold transition-all duration-300 shadow-lg shadow-[#312219]/10"
           >
-            View All Events
-          </Link>
+            Contact us
+            <span className="text-lg leading-none">→</span>
+          </motion.button>
         </div>
       </div>
     </section>

@@ -1,87 +1,125 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FaInstagram, FaFacebookF, FaXTwitter } from "react-icons/fa6";
+import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
 
-const faqs = [
-  {
-    question: "Where can I find Popcorn Roastery stores?",
-    answer:
-      "Our retail presence can be tailored per city, and our contact page is the quickest way to start a custom order or event inquiry.",
-  },
-  {
-    question: "Do you make custom packs for events and gifting?",
-    answer:
-      "Yes. We create custom combinations, branded inserts, and packaging sizes for birthdays, schools, private events, and corporate gifting.",
-  },
-  {
-    question: "What products are most popular?",
-    answer:
-      "Caramel, cheese, butter salt, and the signature savory blends are the most requested across retail and event orders.",
-  },
-  {
-    question: "Can I order for pickup or direct contact?",
-    answer:
-      "Absolutely. Use the contact page to send your details and we’ll help you choose the best format and timeline.",
-  },
+const footerLinks = [
+  { label: "Our Vision", href: "/about" },
+  { label: "Flavors", href: "/products" },
+  { label: "Find Us", href: "/find-us" },
+  { label: "Contact us", href: "/contact" },
 ];
 
-export default function FAQSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
+const socialLinks = [
+  { icon: FaInstagram, label: "Instagram", href: "#" },
+  { icon: FaFacebookF, label: "Facebook", href: "#" },
+  { icon: FaXTwitter, label: "X", href: "#" },
+];
 
+export default function Footer() {
   return (
-    <section className="bg-white px-6 py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="text-center mb-16">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0D2343]/60">
-            FAQ
-          </p>
-          <h2 className="mt-2 text-4xl sm:text-5xl font-black tracking-tight text-[#0D2343]">
-            Everything customers usually ask first.
-          </h2>
+    <footer className="relative bg-[#03020D] text-white font-sans overflow-hidden border-t border-red-500/10">
+      {/* Main Content Container */}
+      <div className="mx-auto max-w-7xl px-8 py-20 lg:px-12">
+        <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-24">
+          {/* Column 1: Brand & Socials */}
+          <div className="flex flex-col space-y-6">
+            <div className="w-28">
+              <img
+                src="src/assets/logo.png"
+                alt="Popcorn Roastery Logo"
+                className="w-full h-auto object-contain"
+              />
+            </div>
+
+            <p className="max-w-[280px] text-sm leading-relaxed text-gray-400">
+              Crafting premium gourmet popcorn since 2002. Every kernel is roasted to perfection
+              with artisanal flavours.
+            </p>
+
+            {/* Darker Pill-Shaped Social Icons */}
+            <div className="flex items-center gap-3 pt-2">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B0A16] text-gray-300 transition-colors duration-200 hover:bg-[#151326] hover:text-white"
+                  >
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Column 2: Navigation Links */}
+          <div className="lg:pl-12">
+            <h3 className="text-base font-bold tracking-wide text-white">Navigation</h3>
+            <ul className="mt-8 space-y-4 text-sm font-medium text-gray-400">
+              {footerLinks.map((link) => (
+                <li key={link.label}>
+                  <Link className="transition-colors duration-200 hover:text-white" to={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Contact Info & Tagline */}
+          <div>
+            <h3 className="text-base font-bold tracking-wide text-white">Get in Touch</h3>
+            <ul className="mt-8 space-y-4 text-sm font-medium text-gray-400">
+              <li className="flex items-center gap-3">
+                <FiPhone size={16} className="text-[#00A896]" />
+                <a href="tel:+971582795333" className="transition-colors hover:text-white">
+                  +971 58 279 5333
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <FiMail size={16} className="text-[#00A896]" />
+                <a
+                  href="mailto:hello@popcornroastery.com"
+                  className="transition-colors hover:text-white"
+                >
+                  hello@popcornroastery.com
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <FiMapPin size={16} className="text-[#00A896]" />
+                <span>Dubai, UAE</span>
+              </li>
+            </ul>
+
+            {/* Accent Cursive Slogan */}
+            <p className="mt-10 text-xl font-medium tracking-wide text-[#00A896] italic">
+              Popping Happiness!
+            </p>
+          </div>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = activeIndex === index;
+        {/* Footer Bottom Row with Massive Background Text Effect */}
+        <div className="relative mt-20 border-t border-gray-900 pt-8 text-xs font-medium text-gray-500">
+          {/* Subtle Watermark Branding across the base */}
+          <div className="absolute bottom-0 left-0 right-0 select-none overflow-hidden pointer-events-none opacity-[0.02] text-center font-black tracking-widest text-white text-[12vw] uppercase leading-none translation-y-4">
+            Popcorn
+          </div>
 
-            return (
-              <div
-                key={faq.question}
-                className="rounded-[20px] border border-[#0D2343]/10 bg-[#FCFAF5] overflow-hidden transition-all duration-300"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(isOpen ? -1 : index)}
-                  className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left"
-                >
-                  <span className="text-base sm:text-lg font-black text-[#0D2343] tracking-wide uppercase">
-                    {faq.question}
-                  </span>
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#0D2343] shadow-sm border border-[#0D2343]/10">
-                    {isOpen ? <FiMinus size={14} /> : <FiPlus size={14} />}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 text-sm sm:text-base leading-relaxed text-[#0D2343]/70 font-semibold border-t border-[#0D2343]/5 pt-4">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+          <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Popcorn Roastery. All rights reserved.</p>
+            <div className="flex items-center gap-6">
+              <Link to="/privacy-policy" className="transition-colors hover:text-gray-300">
+                Privacy Policy
+              </Link>
+              <Link to="/terms-of-service" className="transition-colors hover:text-gray-300">
+                Terms of Service
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

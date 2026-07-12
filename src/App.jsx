@@ -5,9 +5,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
-import About from "./pages/About";
+import About from "./pages/OurStory";
 import Events from "./pages/Events";
 import Contact from "./pages/Contact";
+import OurStory from "./pages/OurStory";
+import AboutUsPage from "./pages/AboutUsPage";
 
 function ScrollToTop() {
   const location = useLocation();
@@ -30,7 +32,8 @@ export default function App() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/our-story" element={<OurStory />} />
+          <Route path="/about" element={<AboutUsPage />} />
           <Route path="/events" element={<Events />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
